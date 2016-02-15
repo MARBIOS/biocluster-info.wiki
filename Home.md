@@ -91,11 +91,68 @@ At the moment there's no quota at `/genwork`, `/gensync` nor `/scratch`. This po
 
 ####Software
 You'd like to know if the program you want to use is available at `Biocluster`. You have several ways to find out. The first one is to take a look to the [always up-to-date software list](http://jazz.cmima.csic.es/trac/wiki/BioCluster/InstalledSoftware). If you don't find it there, you may  
-- try typing the first few letters of the application and then use [wikipedia:Tab_completion tab completion] (press TAB twice)  
+- try typing the first few letters of the application and then use [Tab_completion tab completion](https://en.wikipedia.org/wiki/Command-line_completion) (press TAB twice)  
 - check the [Rocks Rolls documentation](http://central6.rocksclusters.org/roll-documentation/). To check which rolls are installed, you can use this:  
 `rocks list roll`  
 The cluster is using [Rocks](http://www.rocksclusters.org) which has a roll system for installing software. The currently installed rolls are: Area51, Base, Bio, Ganglia, HPC, Java, Kernell, OS, Perl, Python, SGE. Roll documentation can be found [here](http://www.rocksclusters.org/roll-documentation/).  
 
 - Check the `/share/apps` and `/opt` directories
 
-Normally, any software in these directories should already be in your [wikipedia:PATH_(variable) PATH]. However, several versions of the same software may exists and only one might be shown to you. See GridEngine to get examples on how to choose a different software version that is not in your `PATH`.
+Normally, any software in these directories should already be in your [PATH](http://www.linfo.org/path_env_var.html). However, several versions of the same software may exists and only one might be shown to you. See GridEngine to get examples on how to choose a different software version that is not in your `PATH`.  
+
+##### Installing software
+
+So what happens if your desired piece of software is not installed in the cluster? First of all, double-check it :)
+
+Then if you need that software, the best option is to install it in your `home` directory. This directory is available on all nodes, so your newly installed program will be executed in any of the compute nodes chosen by the [GridEngine][]; you can install software in your `home` and run it from there (usually) without much fuss. This is the preferred method for testing new software.  
+
+Software admins can install applications of general interest in `/share/apps` which will also be available across all nodes. If you think that your app is of general interest for some users in your working group, ask Pablo or Ramiro to install it in `/share/apps`.  
+
+Notice that items in `/share/apps/bin/` will have precedence in your `PATH`, so if you plan on using a different version of an app that is already in `/share/apps/bin/` you'll need to specify the full path in your script.  
+
+#### Configuration
+##### Groups
+
+Groups in UNIX systems allow to control who can access and modify shared files and directories. This is absolutely necessary when there's sensitive data involved or when there are valuable data that should be read-only to protect its integrity against human errors. If you are unfamiliar with the UNIX concepts of groups and permissions, have a look at this  [simple explanation](http://www.dummies.com/how-to/content/who-goes-there-understanding-permissions-in-unix.html) (really, do it).
+
+There are currently 3 topic-based groups:  
+- bacteria  
+- protist  
+- networks  
+Each user is set to one of those groups, although more topic-based groups may be added in the future. A user can be a member of several groups, granting him/her access to different services and data.  
+
+Additionally, data-based or porject-based groups will be created on demand to provide secure access to sensitive project data.  
+
+To request group membership you can either:  
+
+- write an email to either Ramiro, or Pablo with the name of the group you wish to be a member of and a short explanation why (e.g. "need access to data X")  
+- write a [new issue](https://github.com/MARBIOS/biocluster-info/issues/new) with the name of the new group and a brief explanation on why you need this.  
+
+##### Directory organization
+
+Directories shared on all nodes (via [NFS](https://en.wikipedia.org/wiki/Network_File_System))  
+
+- `/home/<your_username>` - your [home directory](http://www.linfo.org/home_directory.html)  
+- `/share` - a directory set up specifically for sharing software and data across all nodes. Its sub-directories include:  
+  - `/share/apps` - manually installed software  
+  - `/share/data` - any project data  
+  - `/share/data2` - any project data  
+- `/scratch` - a volume for testing or dumping large files. It is not supervised nor backed-up, so use wisely.  
+- `/genwork` - a volume where your heavy duty work should go.  
+- `/gendata` - a volume where you can find biological databases of common usage, public datasets, your project datasets, etc...  
+
+##### Disk quota
+
+Storage space is (and apparently will always be) a major limitation to a shared resource like Biocluster. We have been forced to apply some [disk quotas](http://en.wikipedia.org/wiki/Disk_quota) to some of the volumes to avoid problems that my arise if some user fills up them.  
+
+
+|      |`/home` |      |`/share/data`|    |`/share/data2`|   |
+|:-----|:-----|----- |:----------|---- |:------------|---- |  
+|      |soft   |hard |soft     |hard  |soft    |hard   |  
+| user |250GB  |450GB|400GB    |600GB |500GB   |700GB  |
+| group |2TB    |2.5TB|2TB      |2.5TB |-       |-      |
+
+The **hard** value CANNOT be exceeded. The **soft** value can be exceeded; in case you exceed your soft quota: you will receive a notification email and you will have 3 days to react (e.g. delete some files, set the correct ownership, talk to the system admin); after this, the soft quota becomes a hard one (and you cannot perform save operations - e.g. save files).  
+
+This documentation presents the current status of the cluster. Configurations and rules might change according to demand, so please subscribe to the biocluster mailing list to get the latest developments.  
+
