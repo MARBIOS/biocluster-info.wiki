@@ -1,0 +1,20 @@
+# BioCluster Etiquette
+Or: how to be polite @ the bioinformatics environment
+
+## Where do I store my data? Where do I launch jobs from?
+
+The BioCluster platform is growing and getting a bit more complex as time passes. This is a somewhat anarchic unplanned growth that depends on your demand for more storage space (mainly) or computational resources, but also on the € available to spend on it. By now you should be familiarized with the hardware structure of the platform and mainly with the different [storage volumes](https://github.com/MARBIOS/biocluster-info/wiki#storage) and their intended purpose.  
+
+One of the first concerns you are going to have when using BioCluster is **where should you store your things to share the limited storage space that we have**. As a rule of thumb, you may store your input data (large databases, large fastq files... ) at `/gendata`. This is a large volume that also stores public databases such as NCBI nr, UniRef100, Tara's OM-RGC... If your dataset is an unpublished original dataset that is not available elsewhere, you may store it in `/share/data` or `/share/data2`. These two volumes are non-upgradeable, so they are going to have always the same size.
+
+**Take into account that you are the owner of your original data and that storing them at the bioinformatics platform doesn't mean that you don't have to keep a proper back-up off-site!** (or in other words: the administrators of the bioinformatics platform are not responsible for anything that may happen to your data, including but not limited to, hardware failure, human errors like `rm -rf *`, meteorite crashes, etc.  
+
+What's the difference? `/share/data` and `/share/data2` are backed-up every night at `biocluster-backup` server. It means that a full copy of its contents is copied to another machine (If BioCluster explodes, you'll be able to recover the data, as it would be stored at `biocluster-backup`). `/gendata` is physically mounted at `biocluster-backup` and is synchronized each night to another volume on the same machine. If you accidentally delete your files at `/gendata` or they become corrupted, your system administrators could restore them from the synchronized copy. *BUT* if `biocluster-backup` blows up, you (and everyone else) would lose both `/gendata` and its copy.  
+
+Then, use `/gendata` unless your dataset needs a higher level of security against fatality. I know that everybody will feel like their data needs that level of protection, but bear in mind that you should have at least one copy of them off-site (much better if you have two) and you'll be able to upload them to the cluster any time.  
+
+The next question would be where should you keep your daily work (scripts, logs, output files...). When you log to the BioCluster you'll be directed to your `/home` directory. This would be the regular place to do your job. As happened with `/share/data`, the `/home` volume is non-upgradeable and as the number of users increases, it becomes more crowded. You have a quota of 250GB there (this quota may be reduced in the future, as if a few users filled up their quota, as sometimes happens the volume would be filled up in no time). Hence, and again, as a rule of thumb, you should do all your regular work from/to `/genwork`. Please create a directory with your name there and feel free to write your scripts there and redirect the output files there.
+
+The same sync dynamics for `/gendata` are valid for `/genwork`. You should use your `/home` to store some output files that took very long jobs to be generated (ONLY until you transfer them somewhere else!), or to install programs that you'll use. Please, keep your home minimalistic.
+
+As a final consideration, remember that BioCluster is not a storage center. As soon as you have finished your work, please delete everything you don't need. Also, check that your analysis don't generate 'garbage' or non necessary files and scrub everything out as soon as possible.
